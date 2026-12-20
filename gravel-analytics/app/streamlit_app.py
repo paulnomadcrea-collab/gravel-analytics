@@ -47,6 +47,9 @@ elif current_page == "coach":
 elif current_page == "goals":
     from pages.goals import render
     render(df)
+elif current_page == "maintenance":
+    from pages.maintenance import render
+    render(df)
 elif current_page == "settings":
     from pages.settings import render
     render(df)

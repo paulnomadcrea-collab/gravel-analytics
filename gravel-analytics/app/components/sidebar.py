@@ -21,6 +21,7 @@ NAV_SECTIONS = [
     {"key": "performance",  "icon": "📊", "label": "Performance"},
     {"key": "coach",        "icon": "🧠", "label": "Coach IA"},
     {"key": "goals",        "icon": "⛰️", "label": "Objectifs"},
+    {"key": "maintenance",  "icon": "🔧", "label": "Entretien"},
     # Separator handled in rendering
     {"key": "settings",     "icon": "⚙️", "label": "Paramètres"},
 ]

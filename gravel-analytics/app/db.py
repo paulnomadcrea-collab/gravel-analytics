@@ -158,6 +158,23 @@ def get_conn():
         )
         """
     )
+    # Entretien vélo — pièces d'usure suivies
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS maintenance_parts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            grp TEXT NOT NULL DEFAULT 'bike',
+            name TEXT NOT NULL,
+            icon TEXT DEFAULT 'wrench',
+            kind TEXT NOT NULL,
+            interval REAL NOT NULL,
+            label TEXT DEFAULT 'Contrôle',
+            meta TEXT DEFAULT '',
+            since TEXT NOT NULL,
+            include_indoor INTEGER DEFAULT 1
+        )
+        """
+    )
     conn.commit()
 
     # Sync schema to cloud after creation
@@ -404,3 +421,71 @@ def next_activity_id(conn) -> int:
     row = conn.execute("SELECT MIN(activity_id) FROM activities").fetchone()
     min_id = row[0] if row and row[0] is not None else 0
     return min(min_id, 0) - 1
+
+
+# ─────────────── Entretien vélo — maintenance_parts helpers ───────────────
+
+_MAINT_COLS = ["id", "grp", "name", "icon", "kind", "interval", "label", "meta", "since", "include_indoor"]
+
+
+def _default_parts(now_iso: str) -> list[tuple]:
+    """Pièces proposées au premier lancement (grp, name, icon, kind, interval, label, meta, include_indoor)."""
+    return [
+        ("quick", "Freins", "brake", "days", 90, "Contrôle plaquettes", "", 0),
+        ("bike", "Chaîne", "chain", "km", 500, "Cirage", "", 1),
+        ("bike", "Batteries de transmission", "battery", "h", 40, "charge", "", 1),
+        ("bike", "Pneu avant", "tyre", "days", 180, "Contrôle préventif", "", 0),
+        ("bike", "Pneu arrière", "tyre", "days", 180, "Contrôle préventif", "", 0),
+    ]
+
+
+def load_maintenance_parts(conn) -> list[dict]:
+    """Liste des pièces suivies. Crée les pièces par défaut si la table est vide."""
+    import datetime as _dt
+    rows = conn.execute(f"SELECT {', '.join(_MAINT_COLS)} FROM maintenance_parts ORDER BY id").fetchall()
+    if not rows:
+        now = _dt.datetime.now().isoformat(timespec="seconds")
+        for grp, name, icon, kind, interval, label, meta, inc in _default_parts(now):
+            conn.execute(
+                "INSERT INTO maintenance_parts (grp, name, icon, kind, interval, label, meta, since, include_indoor) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (grp, name, icon, kind, interval, label, meta, now, inc),
+            )
+        conn.commit()
+        _sync_if_turso(conn)
+        rows = conn.execute(f"SELECT {', '.join(_MAINT_COLS)} FROM maintenance_parts ORDER BY id").fetchall()
+    return [dict(zip(_MAINT_COLS, tuple(r))) for r in rows]
+
+
+def add_maintenance_part(conn, name: str, kind: str, interval: float, label: str,
+                         since_iso: str, include_indoor: bool = True,
+                         grp: str = "bike", icon: str = "wrench", meta: str = "") -> None:
+    conn.execute(
+        "INSERT INTO maintenance_parts (grp, name, icon, kind, interval, label, meta, since, include_indoor) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (grp, name, icon, kind, float(interval), label, meta, since_iso, 1 if include_indoor else 0),
+    )
+    conn.commit()
+    _sync_if_turso(conn)
+
+
+def update_maintenance_part(conn, part_id: int, interval: float, since_iso: str,
+                            include_indoor: bool) -> None:
+    conn.execute(
+        "UPDATE maintenance_parts SET interval = ?, since = ?, include_indoor = ? WHERE id = ?",
+        (float(interval), since_iso, 1 if include_indoor else 0, part_id),
+    )
+    conn.commit()
+    _sync_if_turso(conn)
+
+
+def mark_maintenance_done(conn, part_id: int, when_iso: str) -> None:
+    conn.execute("UPDATE maintenance_parts SET since = ? WHERE id = ?", (when_iso, part_id))
+    conn.commit()
+    _sync_if_turso(conn)
+
+
+def delete_maintenance_part(conn, part_id: int) -> None:
+    conn.execute("DELETE FROM maintenance_parts WHERE id = ?", (part_id,))
+    conn.commit()
+    _sync_if_turso(conn)
