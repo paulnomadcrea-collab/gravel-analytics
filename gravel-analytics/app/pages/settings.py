@@ -113,7 +113,7 @@ def _settings_profile():
         wkg = f / w
         st.markdown(f"""
         <div style="margin-top:12px;padding:12px 16px;background:var(--card);border-radius:8px;
-                    border:1px solid rgba(196,135,58,0.1)">
+                    border:1px solid rgba(45,74,60,0.1)">
             <span style="font-size:0.82rem;color:var(--text-m)">Ratio W/kg actuel : </span>
             <span style="font-family:'JetBrains Mono',monospace;font-weight:600;
                         font-size:1rem;color:var(--primary)">{wkg:.2f} W/kg</span>
@@ -122,89 +122,13 @@ def _settings_profile():
 
 
 def _settings_connections():
-    """Sync connections settings."""
+    """Les connexions vivent maintenant dans leur propre page."""
     section_title("🔗", "Sources de données")
-
-    # ── Garmin Connect ──
-    settings_section("Garmin Connect",
-                     "Synchronise tes activités depuis Garmin Connect. "
-                     "Nécessite ton email et ton mot de passe Garmin.")
-
-    gc1, gc2 = st.columns(2)
-    with gc1:
-        garmin_email = st.text_input("Email Garmin", type="default",
-                                     value=st.session_state.get("garmin_email", ""),
-                                     key="settings_garmin_email")
-    with gc2:
-        garmin_pwd = st.text_input("Mot de passe Garmin", type="password",
-                                   key="settings_garmin_pwd")
-
-    garmin_days = st.slider("Nombre de jours à synchroniser", 7, 365, 30,
-                            key="settings_garmin_days",
-                            help="Nombre de jours d'historique à récupérer")
-
-    bc1, bc2 = st.columns(2)
-    with bc1:
-        if st.button("🔄 Synchroniser Garmin", type="primary", key="sync_garmin"):
-            if garmin_email and garmin_pwd:
-                st.session_state["garmin_email"] = garmin_email
-                _run_garmin_sync(garmin_email, garmin_pwd, garmin_days)
-            else:
-                st.warning("Renseigne ton email et mot de passe Garmin.")
-    with bc2:
-        # MFA input
-        mfa_code = st.text_input("Code MFA (si demandé)", key="settings_mfa",
-                                 help="Si l'authentification à deux facteurs est activée")
-
-    # ── MFA step 2 : valider le code et lancer la synchro ──
-    if mfa_code and "garmin_mfa_client" in st.session_state:
-        if st.button("✅ Valider le code MFA et synchroniser", key="mfa_validate"):
-            _run_mfa_sync(mfa_code, garmin_days)
-
-    settings_section_end()
-
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
-
-    # ── File import ──
-    settings_section("Import de fichiers",
-                     "Importe des fichiers FIT, GPX ou TCX directement.")
-
-    uploaded = st.file_uploader(
-        "Glisse un fichier ou clique pour parcourir",
-        type=["fit", "gpx", "tcx"],
-        key="settings_file_upload",
-    )
-    if uploaded:
-        import hashlib
-        import json
-        from file_import import parse_file, extract_summary_from_df
-
-        raw_bytes = uploaded.read()
-        file_hash = hashlib.sha256(raw_bytes).hexdigest()
-        uploaded.seek(0)
-        conn = db.get_conn()
-        if db.file_already_imported(conn, file_hash):
-            st.info("Ce fichier a déjà été importé.")
-        else:
-            with st.spinner("Import en cours…"):
-                try:
-                    rec_df = parse_file(uploaded.name, raw_bytes)
-                    summary = extract_summary_from_df(rec_df)
-                    activity_id = db.next_activity_id(conn)
-                    summary["activity_id"] = activity_id
-                    summary["source"] = "file"
-                    summary["raw_json"] = json.dumps({"filename": uploaded.name})
-                    db.upsert_activity(conn, summary)
-                    db.save_ride_file(conn, activity_id, uploaded.name,
-                                      uploaded.name.rsplit(".", 1)[-1].lower(), file_hash)
-                    clear_data_cache()
-                    st.success(f"✅ {uploaded.name} importé avec succès")
-                    st.rerun()
-                except Exception as ex:
-                    st.error(f"Erreur d'import : {ex}")
-        conn.close()
-
-    settings_section_end()
+    st.markdown("Garmin Connect et l'import de fichiers sont regroupés dans la page **Connexions**.")
+    if st.button("Ouvrir Connexions", type="primary", key="open_connections"):
+        from components.state import navigate_to
+        navigate_to("connections")
+        st.rerun()
 
 
 def _settings_data(df):
@@ -258,7 +182,7 @@ def _settings_data(df):
         for _, row in ftp_df.iterrows():
             st.markdown(f"""
             <div style="display:flex;justify-content:space-between;padding:6px 0;
-                        border-bottom:1px solid rgba(196,135,58,0.06)">
+                        border-bottom:1px solid rgba(45,74,60,0.06)">
                 <span style="font-size:0.82rem;color:var(--text-m)">{row['date']}</span>
                 <span style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;
                             font-weight:600;color:var(--text)">{row['ftp_w']}W</span>
@@ -282,12 +206,12 @@ def _settings_about():
     <div class="gc-card">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
             <div style="width:42px;height:42px;border-radius:10px;
-                        background:linear-gradient(135deg,#c4873a,#d4b74a);
+                        background:#2d4a3c;
                         display:flex;align-items:center;justify-content:center;
-                        font-family:'Archivo',sans-serif;font-weight:800;
-                        font-size:1.2rem;color:#1a1612">G</div>
+                        font-family:'Manrope',sans-serif;font-weight:800;
+                        font-size:1.2rem;color:#f6f4ef">G</div>
             <div>
-                <div style="font-family:'Archivo',sans-serif;font-weight:700;
+                <div style="font-family:'Manrope',sans-serif;font-weight:700;
                             font-size:1.05rem;color:var(--text)">Gravel Coach</div>
                 <div style="font-size:0.72rem;color:var(--text-d)">Version 2.0</div>
             </div>
@@ -296,7 +220,7 @@ def _settings_about():
             Application d'analyse et de coaching pour le cyclisme gravel.<br>
             Analyse tes performances, suis ta progression et reçois des recommandations personnalisées.
         </div>
-        <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(196,135,58,0.08)">
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(45,74,60,0.08)">
             <div style="font-size:0.72rem;color:var(--text-d)">
                 Métriques basées sur les travaux de Coggan (zones, NP, TSS) et Banister (CTL/ATL/TSB).<br>
                 Nutrition selon Jeukendrup (2014) et ACSM guidelines.

@@ -50,6 +50,9 @@ elif current_page == "goals":
 elif current_page == "maintenance":
     from pages.maintenance import render
     render(df)
+elif current_page == "connections":
+    from pages.connections import render
+    render(df)
 elif current_page == "settings":
     from pages.settings import render
     render(df)

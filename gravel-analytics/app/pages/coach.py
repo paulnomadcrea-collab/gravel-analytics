@@ -97,7 +97,7 @@ def _tab_fitness(report):
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
             <span style="font-size:2rem">{report.fitness_emoji}</span>
             <div>
-                <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text)">
+                <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text)">
                     {report.fitness_status}
                 </div>
                 <div style="font-size:0.82rem;color:var(--text-m);margin-top:2px">
@@ -148,7 +148,7 @@ def _tab_fitness(report):
             st.markdown(f"""
             <div style="font-size:0.85rem;color:var(--text);padding:8px 12px;
                         border-left:3px solid var(--primary);margin-bottom:8px;
-                        background:rgba(196,135,58,0.04);border-radius:0 6px 6px 0">
+                        background:rgba(45,74,60,0.04);border-radius:0 6px 6px 0">
                 {detail}
             </div>
             """, unsafe_allow_html=True)
@@ -214,8 +214,8 @@ def _tab_training(report):
 
     for title, desc in tips:
         st.markdown(f"""
-        <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(196,135,58,0.08)">
-            <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:0.82rem;
+        <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(45,74,60,0.08)">
+            <div style="font-family:'Manrope',sans-serif;font-weight:600;font-size:0.82rem;
                         color:var(--primary);min-width:120px">{title}</div>
             <div style="font-size:0.82rem;color:var(--text-m)">{desc}</div>
         </div>
@@ -231,7 +231,7 @@ def _tab_nutrition(report, weight: float):
     # General recommendation card
     st.markdown(f"""
     <div class="gc-card">
-        <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:0.88rem;color:var(--primary);
+        <div style="font-family:'Manrope',sans-serif;font-weight:600;font-size:0.88rem;color:var(--primary);
                     margin-bottom:8px">Sortie type : {advice.duration_category}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px">
             <div class="gc-stat">
@@ -271,8 +271,8 @@ def _tab_nutrition(report, weight: float):
     for icon_title, content in timing_sections:
         st.markdown(f"""
         <div style="margin-bottom:12px;padding:12px 16px;background:var(--card);
-                    border-radius:8px;border:1px solid rgba(196,135,58,0.08)">
-            <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:0.82rem;
+                    border-radius:8px;border:1px solid rgba(45,74,60,0.08)">
+            <div style="font-family:'Manrope',sans-serif;font-weight:600;font-size:0.82rem;
                         color:var(--text);margin-bottom:6px">{icon_title}</div>
             <div style="font-size:0.82rem;color:var(--text-m);line-height:1.6;white-space:pre-line">
                 {content}
@@ -287,7 +287,7 @@ def _tab_nutrition(report, weight: float):
         for note in advice.notes:
             st.markdown(f"""
             <div style="font-size:0.82rem;color:var(--text-m);padding:4px 0 4px 16px;
-                        border-left:2px solid rgba(196,135,58,0.15)">
+                        border-left:2px solid rgba(45,74,60,0.15)">
                 {note}
             </div>
             """, unsafe_allow_html=True)
@@ -301,7 +301,7 @@ def _tab_nutrition(report, weight: float):
             st.markdown(f"""
             <div style="display:flex;justify-content:space-between;align-items:center;
                         padding:8px 12px;margin-bottom:4px;background:var(--card);
-                        border-radius:6px;border:1px solid rgba(196,135,58,0.06)">
+                        border-radius:6px;border:1px solid rgba(45,74,60,0.06)">
                 <div style="flex:1">
                     <div style="font-size:0.82rem;font-weight:600;color:var(--text)">{ride_nut['name']}</div>
                     <div style="font-size:0.72rem;color:var(--text-d)">{ride_nut['date']} · {ride_nut['duration_h']:.1f}h · {ride_nut['intensity']}</div>
@@ -338,14 +338,14 @@ def _tab_program():
         check = "✓" if day["done"] else "○"
         color = C["accent"] if day["done"] else C["text_m"]
         opacity = "1" if day["done"] else "0.7"
-        bg = "rgba(196,135,58,0.06)" if day["done"] else "transparent"
+        bg = "rgba(45,74,60,0.06)" if day["done"] else "transparent"
 
         st.markdown(f"""
         <div style="display:flex;gap:12px;align-items:center;padding:10px 12px;
                     opacity:{opacity};background:{bg};border-radius:6px;margin-bottom:4px">
             <span style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;
                         color:{color};width:18px;text-align:center">{check}</span>
-            <span style="font-family:'Archivo',sans-serif;font-size:0.82rem;font-weight:600;
+            <span style="font-family:'Manrope',sans-serif;font-size:0.82rem;font-weight:600;
                         color:var(--text-2);width:40px">{day['day']}</span>
             <span style="font-size:0.82rem;color:var(--text-m);flex:1">{day['type']}</span>
         </div>
@@ -386,7 +386,7 @@ def _render_demo_coach():
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
                 <span style="font-size:2rem">🟢</span>
                 <div>
-                    <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text)">
+                    <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text)">
                         En forme
                     </div>
                     <div style="font-size:0.82rem;color:var(--text-m);margin-top:2px">

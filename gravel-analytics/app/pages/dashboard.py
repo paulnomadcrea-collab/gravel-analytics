@@ -108,7 +108,7 @@ def render(df: pd.DataFrame):
                 fig.add_trace(go.Scatter(
                     x=pmc["date"], y=pmc["ctl"],
                     name="CTL (Fitness)", line=dict(color=C["chart2"], width=2),
-                    fill="tozeroy", fillcolor="rgba(109,181,109,0.08)",
+                    fill="tozeroy", fillcolor="rgba(79,138,99,0.08)",
                 ))
                 fig.add_trace(go.Scatter(
                     x=pmc["date"], y=pmc["atl"],
@@ -118,7 +118,7 @@ def render(df: pd.DataFrame):
                     x=pmc["date"], y=pmc["tsb"],
                     name="TSB (Forme)", line=dict(color=C["chart4"], width=1.5, dash="dot"),
                 ))
-                fig.add_hline(y=0, line_color="rgba(77,69,62,0.6)", line_width=1)
+                fig.add_hline(y=0, line_color="rgba(141,146,141,0.6)", line_width=1)
                 apply_plotly_theme(fig, height=280)
                 st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
             else:
@@ -185,7 +185,7 @@ def render(df: pd.DataFrame):
             <div class="gc-card">
                 <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px">
                     <div>
-                        <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:0.95rem;color:var(--text)">{name}</div>
+                        <div style="font-family:'Manrope',sans-serif;font-weight:600;font-size:0.95rem;color:var(--text)">{name}</div>
                         <div style="font-size:0.75rem;color:var(--text-m);margin-top:2px">{date_str} · {last.get("source", "")}</div>
                     </div>
                     {tag}
@@ -246,10 +246,10 @@ def _demo_pmc_chart():
 
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=dates, y=ctl, name="CTL", line=dict(color=C["chart2"], width=2),
-                             fill="tozeroy", fillcolor="rgba(109,181,109,0.08)"))
+                             fill="tozeroy", fillcolor="rgba(79,138,99,0.08)"))
     fig.add_trace(go.Scatter(x=dates, y=atl, name="ATL", line=dict(color=C["chart5"], width=2)))
     fig.add_trace(go.Scatter(x=dates, y=tsb, name="TSB", line=dict(color=C["chart4"], width=1.5, dash="dot")))
-    fig.add_hline(y=0, line_color="rgba(77,69,62,0.6)", line_width=1)
+    fig.add_hline(y=0, line_color="rgba(141,146,141,0.6)", line_width=1)
     apply_plotly_theme(fig, height=280)
     fig.update_layout(
         annotations=[dict(
@@ -270,7 +270,7 @@ def _demo_last_ride():
     <div class="gc-card">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px">
             <div>
-                <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:0.95rem;color:var(--text)">{a['title']}</div>
+                <div style="font-family:'Manrope',sans-serif;font-weight:600;font-size:0.95rem;color:var(--text)">{a['title']}</div>
                 <div style="font-size:0.75rem;color:var(--text-m);margin-top:2px">{a['date']} · {a['source']} · Démo</div>
             </div>
             {tag}

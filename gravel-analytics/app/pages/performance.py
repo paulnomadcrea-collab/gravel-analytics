@@ -86,7 +86,7 @@ def _render_power_curve(ftp: float, weight: float):
         fig.add_trace(go.Scatter(
             x=curve_df["duration_s"], y=curve_df["power_w"],
             mode="lines", line=dict(color=C["primary"], width=2.5),
-            fill="tozeroy", fillcolor="rgba(196,135,58,0.1)",
+            fill="tozeroy", fillcolor="rgba(45,74,60,0.1)",
             name="Meilleur W",
             hovertemplate="Durée: %{x}s<br>Puissance: %{y:.0f}W<extra></extra>",
         ))
@@ -123,7 +123,7 @@ def _render_power_curve(ftp: float, weight: float):
             x=durations, y=powers, mode="lines+markers",
             line=dict(color=C["primary"], width=2.5),
             marker=dict(size=6), name="Meilleur W",
-            fill="tozeroy", fillcolor="rgba(196,135,58,0.1)",
+            fill="tozeroy", fillcolor="rgba(45,74,60,0.1)",
         ))
         fig.add_hline(y=ftp, line_color=C["text_d"], line_width=1, line_dash="dash")
         apply_plotly_theme(fig, height=380)
@@ -151,7 +151,7 @@ def _render_pmc(df: pd.DataFrame, has_data: bool):
             fig.add_trace(go.Scatter(
                 x=pmc["date"], y=pmc["ctl"],
                 name="CTL (Fitness)", line=dict(color=C["chart2"], width=2),
-                fill="tozeroy", fillcolor="rgba(109,181,109,0.06)",
+                fill="tozeroy", fillcolor="rgba(79,138,99,0.06)",
             ))
             fig.add_trace(go.Scatter(
                 x=pmc["date"], y=pmc["atl"],
@@ -160,15 +160,15 @@ def _render_pmc(df: pd.DataFrame, has_data: bool):
             fig.add_trace(go.Scatter(
                 x=pmc["date"], y=pmc["tsb"],
                 name="TSB (Forme)", line=dict(color=C["chart4"], width=1.5, dash="dot"),
-                fill="tozeroy", fillcolor="rgba(91,160,196,0.06)",
+                fill="tozeroy", fillcolor="rgba(79,127,156,0.06)",
             ))
             # TSS bars
             fig.add_trace(go.Bar(
                 x=pmc["date"], y=pmc["tss"],
-                name="TSS", marker_color="rgba(196,135,58,0.25)",
+                name="TSS", marker_color="rgba(45,74,60,0.25)",
                 yaxis="y2",
             ))
-            fig.add_hline(y=0, line_color="rgba(77,69,62,0.6)", line_width=1)
+            fig.add_hline(y=0, line_color="rgba(141,146,141,0.6)", line_width=1)
 
             apply_plotly_theme(fig, height=400)
             fig.update_layout(

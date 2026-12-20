@@ -51,8 +51,8 @@ def render(df):
 
     for title, desc in tips:
         st.markdown(f"""
-        <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(196,135,58,0.06)">
-            <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:0.82rem;
+        <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(45,74,60,0.06)">
+            <div style="font-family:'Manrope',sans-serif;font-weight:600;font-size:0.82rem;
                         color:var(--primary);min-width:130px">{title}</div>
             <div style="font-size:0.82rem;color:var(--text-m)">{desc}</div>
         </div>
@@ -76,7 +76,7 @@ def _render_goal_card(goal: dict, ftp: float, weight: float):
 
     # Status color
     if pct >= 0.9:
-        status_color = "#6db56d"  # green
+        status_color = "#4f8a63"  # green
         status_text = "Presque atteint !"
     elif pct >= 0.5:
         status_color = C["primary"]
@@ -96,7 +96,7 @@ def _render_goal_card(goal: dict, ftp: float, weight: float):
     <div class="gc-card" style="margin-bottom:12px">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px">
             <div>
-                <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:1rem;color:var(--text)">
+                <div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:1rem;color:var(--text)">
                     ⛰️ {name}
                 </div>
                 <div style="font-size:0.72rem;color:var(--text-d);margin-top:2px">
@@ -117,7 +117,7 @@ def _render_goal_card(goal: dict, ftp: float, weight: float):
                     {target_display}
                 </span>
             </div>
-            <div style="height:8px;background:rgba(196,135,58,0.1);border-radius:4px;overflow:hidden">
+            <div style="height:8px;background:rgba(45,74,60,0.1);border-radius:4px;overflow:hidden">
                 <div style="height:100%;width:{pct_display}%;background:linear-gradient(90deg,{C['primary']},{C.get('accent', C['primary'])});
                             border-radius:4px;transition:width 0.3s ease"></div>
             </div>

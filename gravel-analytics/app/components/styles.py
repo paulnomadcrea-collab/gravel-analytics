@@ -7,43 +7,43 @@ from __future__ import annotations
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-    --bg:          #1e1a16;
-    --bg-alt:      #252119;
-    --bg-card:     #2c2722;
-    --bg-card-h:   #342e28;
-    --bg-sidebar:  #181510;
-    --bg-muted:    #3a342e;
-    --border:      #3f3832;
-    --border-l:    #4d453e;
-    --text:        #f0ece8;
-    --text-2:      #b5ada5;
-    --text-m:      #8a8279;
-    --text-d:      #6b6359;
-    --primary:     #c4873a;
-    --primary-h:   #d49544;
-    --primary-fg:  #1a1612;
-    --accent:      #6db56d;
-    --accent-h:    #7ec97e;
-    --red:         #c45a5a;
-    --yellow:      #d4b74a;
-    --blue:        #5ba0c4;
-    --radius:      10px;
-    --radius-sm:   6px;
-    --radius-lg:   14px;
-    --shadow:      0 1px 3px rgba(0,0,0,0.3);
-    --shadow-lg:   0 4px 12px rgba(0,0,0,0.4);
-    --transition:  0.15s ease;
+    --bg:          #f1efeb;
+    --bg-alt:      #e8e6e1;
+    --bg-card:     #fbfaf8;
+    --bg-card-h:   #ffffff;
+    --bg-sidebar:  #2a3f34;
+    --bg-muted:    #e9e7e2;
+    --border:      #e3e0da;
+    --border-l:    #cfccc5;
+    --text:        #1f2e26;
+    --text-2:      #4a5851;
+    --text-m:      #8d928d;
+    --text-d:      #b3b6b1;
+    --primary:     #2d4a3c;
+    --primary-h:   #3b5d4c;
+    --primary-fg:  #f6f4ef;
+    --accent:      #4f8a63;
+    --accent-h:    #5f9d74;
+    --red:         #b8503f;
+    --yellow:      #b89a3c;
+    --blue:        #4f7f9c;
+    --radius:      22px;
+    --radius-sm:   12px;
+    --radius-lg:   28px;
+    --shadow:      0 1px 2px rgba(31,46,38,0.05), 0 8px 24px rgba(31,46,38,0.06);
+    --shadow-lg:   0 18px 40px rgba(31,46,38,0.14);
+    --transition:  0.18s ease;
 }
 
 /* ═══════════════════ RESET & FONTS ═══════════════════ */
 html, body, [class*="st-"] {
-    font-family: 'Hind', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 h1, h2, h3, h4, .font-display {
-    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 .mono { font-family: 'JetBrains Mono', monospace !important; }
 
@@ -91,10 +91,13 @@ header[data-testid="stHeader"] [data-testid="stToolbar"] > div:not(:has([data-te
 /* ═══════════════════ SIDEBAR ═══════════════════ */
 section[data-testid="stSidebar"] {
     background: var(--bg-sidebar) !important;
-    border-right: 1px solid var(--border);
-    width: 260px !important;
-    min-width: 260px !important;
+    border-right: none;
+    border-radius: 0 32px 32px 0;
+    width: 270px !important;
+    min-width: 270px !important;
+    box-shadow: var(--shadow-lg);
 }
+section[data-testid="stSidebar"] * { --text: #f1efe9; --text-2: #c9d3cc; --text-m: #8fa398; --border: #3f5648; --primary: #cfe3d3; --primary-fg: #1f2e26; --primary-h:#ffffff; }
 section[data-testid="stSidebar"] > div {
     background: var(--bg-sidebar) !important;
     padding-top: 0.5rem !important;
@@ -110,14 +113,14 @@ section[data-testid="stSidebar"] .stRadio label {
     font-size: 0.9rem !important;
 }
 section[data-testid="stSidebar"] .stRadio label:hover {
-    background: rgba(196,135,58,0.08) !important;
-    color: var(--text) !important;
+    background: rgba(255,255,255,0.07) !important;
+    color: #ffffff !important;
 }
 section[data-testid="stSidebar"] .stRadio [data-checked="true"] + label,
 section[data-testid="stSidebar"] .stRadio label[data-checked="true"] {
-    background: rgba(196,135,58,0.12) !important;
-    color: var(--primary) !important;
-    font-weight: 600 !important;
+    background: rgba(255,255,255,0.12) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
 }
 /* Hide radio circles */
 section[data-testid="stSidebar"] .stRadio [role="radiogroup"] > div > div:first-child {
@@ -174,7 +177,7 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
     margin-bottom: 28px;
 }
 .gc-kicker {
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.2em;
@@ -183,7 +186,7 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
     margin-bottom: 4px;
 }
 .gc-page-title {
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 1.75rem;
     font-weight: 800;
     color: var(--text);
@@ -242,7 +245,7 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
 
 /* ═══════════════════ SECTION TITLE ═══════════════════ */
 .gc-section-title {
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--text);
@@ -271,12 +274,12 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
     position: absolute;
     inset: 0;
     opacity: 0.03;
-    background: repeating-radial-gradient(circle at 20% 50%, transparent 0, rgba(196,135,58,0.12) 40px),
-                repeating-radial-gradient(circle at 80% 50%, transparent 0, rgba(196,135,58,0.08) 40px);
+    background: repeating-radial-gradient(circle at 20% 50%, transparent 0, rgba(45,74,60,0.12) 40px),
+                repeating-radial-gradient(circle at 80% 50%, transparent 0, rgba(45,74,60,0.08) 40px);
     pointer-events: none;
 }
 .gc-coach-reco-title {
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.72rem;
     font-weight: 600;
     color: var(--primary);
@@ -307,7 +310,7 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
     background: var(--bg-card-h);
 }
 .gc-activity-title {
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-weight: 600;
     font-size: 0.9rem;
     color: var(--text);
@@ -332,7 +335,7 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
 }
 .gc-activity-stat span {
     color: var(--text-m);
-    font-family: 'Hind', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.7rem;
 }
 
@@ -346,10 +349,10 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
     font-weight: 600;
     letter-spacing: 0.04em;
 }
-.gc-tag-gravel { background: rgba(196,135,58,0.15); color: #c4873a; }
-.gc-tag-route { background: rgba(91,160,196,0.15); color: #5ba0c4; }
-.gc-tag-indoor { background: rgba(155,126,217,0.15); color: #9b7ed9; }
-.gc-tag-bikepacking { background: rgba(109,181,109,0.15); color: #6db56d; }
+.gc-tag-gravel { background: rgba(45,74,60,0.15); color: #2d4a3c; }
+.gc-tag-route { background: rgba(79,127,156,0.15); color: #4f7f9c; }
+.gc-tag-indoor { background: rgba(122,98,181,0.15); color: #7a62b5; }
+.gc-tag-bikepacking { background: rgba(79,138,99,0.15); color: #4f8a63; }
 
 /* Filter pills */
 .gc-pills {
@@ -389,7 +392,7 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover {
 .gc-progress-fill {
     height: 100%;
     border-radius: 20px;
-    background: linear-gradient(90deg, var(--primary), var(--yellow));
+    background: var(--primary);
     transition: width 0.4s ease;
 }
 
@@ -479,7 +482,7 @@ div[data-baseweb="input"] input, div[data-baseweb="select"] {
     opacity: 0.5;
 }
 .gc-empty-state .title {
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-2);
@@ -525,7 +528,7 @@ div[data-baseweb="input"] input, div[data-baseweb="select"] {
     margin-bottom: 20px;
 }
 .gc-settings-title {
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 1rem;
     font-weight: 700;
     color: var(--text);
@@ -547,5 +550,71 @@ div[data-baseweb="input"] input, div[data-baseweb="select"] {
     .gc-page-title { font-size: 1.4rem; }
     .gc-activity-stats { flex-wrap: wrap; gap: 8px; }
 }
+
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child:not([data-testid="stMarkdownContainer"]) { display: none !important; }
+section[data-testid="stSidebar"] [data-testid="stIconMaterial"] { color: #c9d3cc !important; }
+/* les icônes Material gardent leur police (sinon le texte de la ligature s'affiche) */
+[data-testid="stIconMaterial"], span[role="img"][translate="no"] { font-family: 'Material Symbols Rounded' !important; }
+section[data-testid="stSidebar"] .stRadio label { width: 100%; }
+section[data-testid="stSidebar"] .stRadio [role="radiogroup"] { gap: 2px; }
+.gc-stat-value { font-family: 'Manrope', sans-serif !important; font-weight: 700; }
+/* ═══════════════════ DA « SENTIER » : cartes douces, boutons pilule, onglets à point ═══════════════════ */
+.gc-card, .gc-stat-card, .gc-coach-reco, .gc-activity-row, .gc-settings-section {
+    border: none !important;
+    box-shadow: var(--shadow);
+}
+.gc-page-title { font-weight: 700; letter-spacing: -0.02em; font-size: 2rem; }
+.gc-kicker { color: var(--text-m); letter-spacing: 0.18em; }
+.stApp .stButton > button, .stApp .stDownloadButton > button, .stApp [data-testid="stFormSubmitButton"] > button {
+    border-radius: 999px !important;
+    padding: 0.55rem 1.3rem !important;
+    font-weight: 600 !important;
+    border: 1px solid var(--border-l) !important;
+    transition: all var(--transition);
+}
+.stApp .stButton > button[kind="primary"], .stApp [data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"] {
+    background: var(--primary) !important; color: var(--primary-fg) !important; border-color: var(--primary) !important;
+}
+.stApp .stButton > button[kind="primary"]:hover { background: var(--primary-h) !important; }
+.stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div {
+    border-radius: 14px !important;
+}
+[data-testid="stFileUploaderDropzone"] {
+    border-radius: 24px !important; border: 1.5px dashed var(--border-l) !important; background: var(--bg-card) !important;
+}
+[data-testid="stExpander"] { border-radius: 22px !important; border: none !important; box-shadow: var(--shadow); background: var(--bg-card); overflow: hidden; }
+.stTabs [data-baseweb="tab-list"] { gap: 22px; border-bottom: none !important; }
+.stTabs [data-baseweb="tab"] { padding: 6px 0 14px 0 !important; position: relative; color: var(--text-d) !important; font-weight: 600; }
+.stTabs [aria-selected="true"] { color: var(--text) !important; border-bottom: none !important; }
+.stTabs [aria-selected="true"]::after {
+    content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px;
+    border-radius: 50%; background: var(--text);
+}
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none !important; }
+/* tiroir latéral */
+.gc-profile { display:flex; align-items:center; gap:12px; padding: 18px 8px 22px 8px; }
+.gc-avatar { width:44px; height:44px; border-radius:50%; background:#cfe3d3; color:#1f2e26; display:flex; align-items:center; justify-content:center; font-weight:800; }
+.gc-profile-name { font-weight:700; font-size:0.95rem; color:#ffffff; line-height:1.2; }
+.gc-profile-sub { font-size:0.72rem; color:#8fa398; }
+.gc-syncchip { display:flex; align-items:center; gap:8px; font-size:0.78rem; color:#c9d3cc; padding:10px 12px; border-radius:16px; background:rgba(255,255,255,0.07); margin: 6px 0 10px 0; }
+.gc-dot { width:8px; height:8px; border-radius:50%; background:#7fb391; flex-shrink:0; }
+.gc-dot.off { background:#d98a7c; }
+/* anneau de progression (hero) */
+.gc-ring-wrap { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+.gc-ring { position:relative; width:168px; height:168px; flex-shrink:0; }
+.gc-ring svg { width:168px; height:168px; }
+.gc-ring-c { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.gc-ring-v { font-size:2rem; font-weight:800; color:var(--text); line-height:1; letter-spacing:-0.02em; }
+.gc-ring-v small { font-size:0.95rem; font-weight:600; color:var(--text-2); margin-left:2px; }
+.gc-ring-l { font-size:0.78rem; color:var(--text-m); margin-top:4px; }
+/* cartes de connexion */
+.gc-conn { display:flex; align-items:center; gap:14px; }
+.gc-conn-ic { width:46px; height:46px; border-radius:16px; background:var(--bg-muted); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--primary); flex-shrink:0; }
+.gc-conn-name { font-weight:700; color:var(--text); }
+.gc-conn-sub { font-size:0.8rem; color:var(--text-m); }
+.gc-badge { margin-left:auto; border-radius:999px; padding:4px 12px; font-size:0.72rem; font-weight:700; white-space:nowrap; }
+.gc-badge.ok { background:rgba(79,138,99,0.15); color:#3d7a53; }
+.gc-badge.warn { background:rgba(184,154,60,0.18); color:#8a7228; }
+.gc-badge.off { background:var(--bg-muted); color:var(--text-m); }
 </style>
 """

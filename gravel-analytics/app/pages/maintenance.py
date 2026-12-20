@@ -21,18 +21,18 @@ KIND_DEFAULT = {"km": 3000, "h": 40, "days": 180}
 
 _CSS = """
 <style>
-.mt-row{padding:14px 0;border-bottom:1px solid var(--border)}
+.mt-row{padding:16px 20px;margin-bottom:10px;background:var(--bg-card);border-radius:22px;box-shadow:var(--shadow)}
 .mt-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.mt-name{font-family:'Archivo',sans-serif;font-weight:600;font-size:1rem;color:var(--text)}
+.mt-name{font-family:'Manrope',sans-serif;font-weight:600;font-size:1rem;color:var(--text)}
 .mt-sub{font-size:.8rem;color:var(--text-m);margin-top:2px}
 .mt-rem{font-size:.8rem;color:var(--text-m);white-space:nowrap}
-.mt-bar{height:5px;border-radius:5px;background:var(--muted);margin-top:10px;overflow:hidden}
+.mt-bar{height:5px;border-radius:5px;background:var(--bg-muted);margin-top:10px;overflow:hidden}
 .mt-bar i{display:block;height:100%;border-radius:5px;background:var(--primary)}
 .mt-row.soon .mt-bar i{background:var(--yellow)}
 .mt-row.late .mt-bar i{background:var(--red)}
 .mt-row.late .mt-rem{color:var(--red);font-weight:600}
-.mt-pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:600;background:rgba(196,90,90,.16);color:var(--red)}
-.mt-pill.ok{background:var(--muted);color:var(--text-m)}
+.mt-pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:600;background:rgba(184,80,63,.14);color:var(--red)}
+.mt-pill.ok{background:var(--bg-muted);color:var(--text-m)}
 </style>
 """
 
@@ -50,6 +50,30 @@ def _row_html(part: dict, u: mt.Usage) -> str:
     return (f'<div class="mt-row {cls}"><div class="mt-top"><div><div class="mt-name">{name}</div>'
             f'<div class="mt-sub">{sub}</div></div><div class="mt-rem">{rem}</div></div>'
             f'<div class="mt-bar"><i style="width:{u.pct * 100:.0f}%"></i></div></div>')
+
+
+def _hero_html(part: dict, u: mt.Usage) -> str:
+    """Anneau de la pièce la plus avancée : grand chiffre = ce qu'il reste avant l'entretien."""
+    r, circ = 74, 2 * 3.14159265 * 74
+    arc = max(0.02, u.pct) * circ
+    col = "var(--red)" if u.late else "var(--primary)"
+    a = abs(u.remaining)
+    if part["kind"] == "km":
+        val, unit = mt.fmt_int(a), "km"
+    elif part["kind"] == "h":
+        val, unit = f"{a:.0f}", "h"
+    else:
+        val, unit = mt.fmt_int(a), "j"
+    lab = "de retard" if u.late else "restants"
+    return (f'<div class="gc-card"><div class="gc-ring-wrap"><div class="gc-ring">'
+            f'<svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="{r}" fill="none" stroke="var(--bg-muted)" stroke-width="10"/>'
+            f'<circle cx="84" cy="84" r="{r}" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round" '
+            f'stroke-dasharray="{arc:.1f} {circ:.1f}" transform="rotate(-90 84 84)"/></svg>'
+            f'<div class="gc-ring-c"><div class="gc-ring-v">{val}<small>{unit}</small></div>'
+            f'<div class="gc-ring-l">{lab}</div></div></div>'
+            f'<div><div class="gc-kicker">PROCHAIN ENTRETIEN</div>'
+            f'<div style="font-size:1.5rem;font-weight:700;color:var(--text)">{html.escape(part["name"])}</div>'
+            f'<div class="mt-sub">{html.escape(mt.sub_text(part, u))}</div></div></div></div>')
 
 
 def _manage(conn, part: dict, u: mt.Usage) -> None:
@@ -119,6 +143,10 @@ def render(df):
         late = [p for p in parts if usage[p["id"]].late]
         if late:
             st.warning("À faire : " + ", ".join(p["name"] for p in late))
+
+        if parts:
+            worst = max(parts, key=lambda p: (usage[p["id"]].late, usage[p["id"]].pct))
+            st.markdown(_hero_html(worst, usage[worst["id"]]), unsafe_allow_html=True)
 
         section_title("⚡", "Rapide")
         if quick:
